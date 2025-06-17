@@ -87,8 +87,6 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
         required: ['path', 'content'],
       },
     ],
-    prompts: [],
-    resources: [],
   };
 });
 
@@ -157,6 +155,11 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
           content: [{type: "text", text: JSON.stringify(data)}],
         };
       }
+
+      // 读取 Excel
+        // 1、 读取 Excel 内容， 文件 1 文件 2
+        // 2. 让 AI帮你把需要数据整合 => 输出 JSON (ddsd)
+        // 3. 把 Excel 输出 => 写入 Excel
 
       case 'get_online_excel_content': {
         const parsed = ReadFileArgsSchema.safeParse(args);
